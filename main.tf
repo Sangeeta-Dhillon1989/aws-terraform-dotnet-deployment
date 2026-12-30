@@ -63,6 +63,7 @@ resource "aws_instance" "servers" {
   ami                    = data.aws_ami.ubuntu.id
   instance_type          = each.value.instance_type
   key_name               = aws_key_pair.key.key_name
+iam_instance_profile = aws_iam_instance_profile.servers.name
   vpc_security_group_ids = [aws_security_group.servers.id]
   user_data              = file(each.value.script)
 
